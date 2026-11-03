@@ -93,7 +93,6 @@
           return;
         }
         status.textContent = 'Account created. You can now sign in.';
-        document.getElementById('login-user').value = formData.get('username');
         form.reset();
         showForm('login');
       } catch {

@@ -54,6 +54,11 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use('/server', (req, res) => res.sendStatus(404));
+app.use((req, res, next) => {
+  if (/\.(?:php|sql|db|sqlite|sqlite3)$/i.test(req.path)) return res.sendStatus(404);
+  next();
+});
 app.use(express.static(siteRoot));
 
 app.post('/api/signup', async (req, res) => {
@@ -96,4 +101,6 @@ app.post('/api/login', async (req, res) => {
   res.json({ message: 'Login successful' });
 });
 
-app.listen(3000, () => console.log('Server running on http://localhost:3000'));
+const port = Number(process.env.PORT) || 3000;
+const host = process.env.HOST || '127.0.0.1';
+app.listen(port, host, () => console.log(`Server running on http://${host}:${port}`));
