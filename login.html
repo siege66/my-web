@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JI_KI_KO — Sign In</title>
+  <link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body>
+  <main class="login-page">
+    <div class="login-content">
+      <a class="login-brand" href="login.html">JI_KI_KO</a>
+      <div class="auth-heading" id="auth-heading">
+        <span class="eyebrow">Your personal site</span>
+        <h1 id="page-title">Log in</h1>
+        <p id="page-description">Log in to visit my little corner of the internet.</p>
+      </div>
+      <div class="auth-grid">
+        <form class="auth-card" id="signup-form" hidden>
+          <h2>Create an account</h2>
+          <label for="signup-user">Username</label>
+          <input id="signup-user" name="username" type="text" autocomplete="username" required />
+
+          <label for="signup-pass">Password</label>
+          <input id="signup-pass" name="password" type="password" autocomplete="new-password" required />
+
+          <button type="submit">Create Account</button>
+          <p class="auth-status" id="signup-status" role="status" aria-live="polite"></p>
+          <p class="auth-switch">Already have an account? <a href="#login" data-show-form="login">Log in</a></p>
+        </form>
+
+        <form class="auth-card" id="login-form">
+          <h2>Welcome back</h2>
+          <label for="login-user">Username</label>
+          <input id="login-user" name="username" type="text" autocomplete="username" required />
+
+          <label for="login-pass">Password</label>
+          <input id="login-pass" name="password" type="password" autocomplete="current-password" required />
+
+          <button type="submit">Sign In</button>
+          <p class="auth-status" id="login-status" role="status" aria-live="polite"></p>
+          <p class="auth-switch">New here? <a href="#signup" data-show-form="signup">Create an account</a></p>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer class="login-footer">
+    <div class="container">&copy; 2026 JI_KI_KO. All rights reserved.</div>
+  </footer>
+  <script>
+    const signupForm = document.getElementById('signup-form');
+    const loginForm = document.getElementById('login-form');
+    const pageTitle = document.getElementById('page-title');
+    const pageDescription = document.getElementById('page-description');
+
+    function showForm(name) {
+      const showSignup = name === 'signup';
+      signupForm.hidden = !showSignup;
+      loginForm.hidden = showSignup;
+      pageTitle.textContent = showSignup ? 'Create an account' : 'Log in';
+      pageDescription.textContent = showSignup
+        ? 'Create an account to visit my little corner of the internet.'
+        : 'Log in to visit my little corner of the internet.';
+    }
+
+    async function submitAuthForm(event, endpoint, statusId) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const status = document.getElementById(statusId);
+      const formData = new FormData(form);
+      status.textContent = '';
+      status.classList.remove('is-error');
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: formData.get('username'),
+            password: formData.get('password')
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          status.textContent = data.error || 'Unable to complete your request.';
+          status.classList.add('is-error');
+          return;
+        }
+
+        if (endpoint === 'api/login') {
+          form.reset();
+          window.location.assign('index.html');
+          return;
+        }
+        status.textContent = 'Account created. You can now sign in.';
+        document.getElementById('login-user').value = formData.get('username');
+        form.reset();
+        showForm('login');
+      } catch {
+        status.textContent = 'Could not reach the server. Make sure it is running and try again.';
+        status.classList.add('is-error');
+      }
+    }
+
+    window.addEventListener('pageshow', (event) => {
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (event.persisted || navigation?.type === 'back_forward') {
+        loginForm.reset();
+        signupForm.reset();
+      }
+    });
+
+    document.querySelectorAll('[data-show-form]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        showForm(link.dataset.showForm);
+        window.history.replaceState(null, '', `#${link.dataset.showForm}`);
+      });
+    });
+
+    if (window.location.hash === '#signup') showForm('signup');
+    signupForm.addEventListener('submit', (event) => {
+      submitAuthForm(event, 'api/signup', 'signup-status');
+    });
+    loginForm.addEventListener('submit', (event) => {
+      submitAuthForm(event, 'api/login', 'login-status');
+    });
+  </script>
+</body>
+</html>

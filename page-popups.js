@@ -1,0 +1,1 @@
+/* Welcome popup behavior removed. */

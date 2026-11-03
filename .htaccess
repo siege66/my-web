@@ -1,0 +1,10 @@
+Options -Indexes
+DirectoryIndex page.php
+
+RewriteEngine On
+
+RewriteRule ^server(?:/|$) - [F,L,NC]
+RewriteRule \.(?:db|sql)$ - [F,L,NC]
+RewriteRule ^api/(signup|login)$ api.php?action=$1 [QSA,L,NC]
+RewriteRule ^(index|about|services|contact)\.html$ page.php?page=$1 [QSA,L,NC]
+RewriteRule ^$ page.php?page=index [QSA,L]
