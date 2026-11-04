@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="title description">
+  <title id="title">Flat tyre assistance in Nairobi</title>
+  <desc id="description">A roadside technician changes a flat tyre beside a Nairobi street.</desc>
+  <defs>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#67716d"/>
+      <stop offset="1" stop-color="#303b37"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-.2" y="-.2" width="1.4" height="1.5">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <clipPath id="frame"><rect width="1200" height="720" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 465 1200 438v282H0Z" fill="url(#road)"/>
+    <path d="m0 470 1200-27" fill="none" stroke="#d8c9a7" stroke-width="9"/>
+    <path d="M65 633h175m80-5h175m575-38h105" stroke="#e8e4d7" stroke-width="8" stroke-linecap="round" stroke-dasharray="75 38" opacity=".8"/>
+    <ellipse cx="631" cy="610" rx="314" ry="35" fill="#15201b" opacity=".4" filter="url(#soft-shadow)"/>
+    <path d="M284 509q35-88 132-100h287q78 12 135 100l34 74H242Z" fill="#f3f5ef"/>
+    <path d="m365 432 56-3 15 75H314q15-45 51-72Zm93-3h230q49 12 82 75H472Z" fill="#497365"/>
+    <path d="m465 441 11 63m210-62 24 62" stroke="#dce9df" stroke-width="8"/>
+    <path d="M271 511h595l-7 54H251Z" fill="#e1e7df"/>
+    <path d="M286 527h70v15h-70Zm523-6h47v16h-47Z" fill="#d9a24c"/>
+    <path d="M375 560h482l-20 37H377Z" fill="#27332f"/>
+    <circle cx="412" cy="583" r="52" fill="#17211e"/>
+    <circle cx="412" cy="583" r="27" fill="#98a39d"/>
+    <circle cx="412" cy="583" r="12" fill="#45534d"/>
+    <path d="M761 594q25-22 52-3l11 12h-75Z" fill="#222b28"/>
+    <path d="M801 591q31 0 44 12l-3 13-65 1 4-13Z" fill="#18211e"/>
+    <path d="m769 575 27-4 3 19-33 2Z" fill="#e9b64d"/>
+    <path d="m759 613 77 0" stroke="#f1eee4" stroke-width="7" stroke-linecap="round"/>
+    <path d="M865 584h22m-15-12v25" stroke="#edae43" stroke-width="8" stroke-linecap="round"/>
+    <path d="M316 590h60l-9 13h-50Z" fill="#aab5ae"/>
+    <path d="M698 565v42h48" fill="none" stroke="#ebebdf" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(934 470)">
+      <circle cx="67" cy="28" r="22" fill="#6c4838"/>
+      <path d="M48 53q20-16 40 0l17 87H28Z" fill="#28634b"/>
+      <path d="m50 67-36 38m77-34 34 31" fill="none" stroke="#6c4838" stroke-width="13" stroke-linecap="round"/>
+      <path d="m53 135-23 45m61-45 30 39" fill="none" stroke="#25342e" stroke-width="15" stroke-linecap="round"/>
+      <path d="M24 96h97" stroke="#f2bc59" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(250 54)">
+      <rect width="250" height="54" rx="27" fill="#173f31" opacity=".92"/>
+      <circle cx="29" cy="27" r="7" fill="#8ad2a6"/>
+      <text x="50" y="35" fill="#fff" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="2">NAIROBI, KENYA</text>
+    </g>
+    <g transform="translate(250 613)">
+      <rect width="246" height="54" rx="13" fill="#fff" opacity=".94"/>
+      <text x="22" y="36" fill="#183f31" font-family="Arial,sans-serif" font-size="22" font-weight="700">FLAT TYRE ASSIST</text>
+    </g>
+  </g>
+</svg>

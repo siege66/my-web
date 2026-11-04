@@ -357,25 +357,35 @@ section .container > p { color: var(--muted); }
   place-items: center;
   padding: 3rem 1.25rem;
   background:
-    linear-gradient(135deg, rgba(26, 22, 57, 0.36), rgba(70, 37, 91, 0.3)),
-    url('images/starry-mountains.jpg') center 54% / cover no-repeat;
+    linear-gradient(135deg, rgba(13, 61, 43, 0.66), rgba(25, 82, 57, 0.38)),
+    url('images/nairobi-kenyatta-avenue.jpg') center 54% / cover no-repeat;
 }
 .login-content {
+  --ink: #253a34;
+  --muted: #66766f;
   width: min(100%, 520px);
   padding: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.82);
   border-radius: 24px;
+  color: var(--ink);
   background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 24px 70px rgba(20, 15, 50, 0.28);
+  box-shadow: 0 24px 70px rgba(15, 48, 34, 0.28);
   backdrop-filter: blur(14px);
 }
-.login-brand { display: block; width: fit-content; margin: 0 auto 2rem; color: var(--purple); font-family: 'Manrope', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.06em; }
+.login-brand { display: flex; align-items: center; justify-content: center; gap: 0.65rem; width: fit-content; margin: 0 auto 2rem; color: #176b4f; font-family: 'Manrope', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.06em; }
+.login-brand img { width: 42px; height: 42px; }
 .login-content .auth-grid { display: block; }
+.login-content .auth-card { border-color: #e1e9e1; box-shadow: 0 12px 35px rgba(35, 57, 45, 0.08); }
+.login-content form input { border-color: #dce8df; }
 .login-content .auth-card[hidden] { display: none; }
 .login-content .auth-heading { margin-bottom: 2rem; }
-.login-footer { border-top: 0; color: #fff; background: transparent; text-shadow: 0 1px 8px rgba(20, 15, 50, 0.6); }
+.login-content .eyebrow { color: #9a6416; }
+.login-content form input:focus { border-color: #176b4f; box-shadow: 0 0 0 3px rgba(23, 107, 79, 0.16); }
+.login-content form button { background: linear-gradient(135deg, #21805d, #10553e); box-shadow: 0 8px 18px rgba(23, 107, 79, 0.22); }
+.login-content form button:hover { background: #10553e; box-shadow: 0 11px 22px rgba(23, 107, 79, 0.28); }
+.login-footer { border-top: 0; color: #fff; background: transparent; text-shadow: 0 1px 8px rgba(15, 48, 34, 0.65); }
 .auth-switch { margin-top: 1rem; color: var(--muted); font-size: 0.92rem; }
-.auth-switch a { color: var(--purple-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.auth-switch a { color: #10553e; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
 .card {
   min-height: 190px;

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="title description">
+  <title id="title">Vehicle breakdown assistance on a Nairobi street</title>
+  <desc id="description">A roadside technician checks the open bonnet of a stopped car on a Nairobi street.</desc>
+  <defs>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#78827a"/>
+      <stop offset="1" stop-color="#303b36"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="720" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 475 1200 438v282H0Z" fill="url(#road)"/>
+    <path d="M0 475 1200 438" stroke="#dacaa8" stroke-width="9"/>
+    <path d="M48 644h190m95-6h170m594-42h90" stroke="#e8e4d7" stroke-width="8" stroke-linecap="round" stroke-dasharray="78 38" opacity=".8"/>
+    <ellipse cx="604" cy="610" rx="350" ry="38" fill="#15201b" opacity=".42"/>
+    <path d="M208 526q25-86 120-103l316-4q82 3 143 78l68 87H188Z" fill="#f3f5ef"/>
+    <path d="m329 438 37-8 22 75H268q21-45 61-67Zm82-9 218-2q52 8 89 77H410Z" fill="#4a7664"/>
+    <path d="m411 436 11 67m184-69 25 68" stroke="#dce8df" stroke-width="8"/>
+    <path d="M204 527h645l-6 50H188Z" fill="#dfe6de"/>
+    <path d="M202 540h68v15h-68Zm580 0h62v15h-62Z" fill="#e6b24c"/>
+    <circle cx="337" cy="584" r="48" fill="#17211e"/><circle cx="337" cy="584" r="23" fill="#a5afa8"/>
+    <circle cx="718" cy="584" r="48" fill="#17211e"/><circle cx="718" cy="584" r="23" fill="#a5afa8"/>
+    <path d="m702 425 82-102 75 28-68 126" fill="#e9b34d" stroke="#f8f6e8" stroke-width="11" stroke-linejoin="round"/>
+    <path d="m736 414 46-58" stroke="#fff4d8" stroke-width="8" stroke-linecap="round"/>
+    <g transform="translate(900 416)">
+      <circle cx="65" cy="26" r="22" fill="#704c3a"/>
+      <path d="M43 54q22-16 45 0l20 83H23Z" fill="#176b4f"/>
+      <path d="m53 74-59 35m84-35 45 20" fill="none" stroke="#704c3a" stroke-width="14" stroke-linecap="round"/>
+      <path d="m54 135-24 48m60-48 30 43" fill="none" stroke="#283731" stroke-width="16" stroke-linecap="round"/>
+      <path d="m-4 108 19-9 11 12-20 13" fill="#e5b24d"/>
+    </g>
+    <g transform="translate(797 261)">
+      <path d="m39 0 40 70H0Z" fill="#fff" stroke="#e4a941" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M39 22v22m0 12v2" stroke="#32413a" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(230 54)">
+      <rect width="294" height="54" rx="27" fill="#143f30" opacity=".94"/>
+      <circle cx="29" cy="27" r="7" fill="#e4b14d"/>
+      <text x="50" y="35" fill="#fff" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="2">NAIROBI, KENYA</text>
+    </g>
+    <g transform="translate(220 612)">
+      <rect width="304" height="54" rx="13" fill="#fff" opacity=".95"/>
+      <text x="20" y="36" fill="#174d39" font-family="Arial,sans-serif" font-size="22" font-weight="700">VEHICLE BREAKDOWN</text>
+    </g>
+  </g>
+</svg>

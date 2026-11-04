@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="title description">
+  <title id="title">Battery assistance on a Nairobi road</title>
+  <desc id="description">A technician connects jump leads to a car battery beside a Nairobi street.</desc>
+  <defs>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#77817c"/>
+      <stop offset="1" stop-color="#37413d"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="720" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 474 1200 438v282H0Z" fill="url(#road)"/>
+    <path d="M0 474 1200 438" stroke="#d8c9a7" stroke-width="9"/>
+    <path d="M55 643h190m80-5h175m570-40h90" stroke="#e8e4d7" stroke-width="8" stroke-linecap="round" stroke-dasharray="78 38" opacity=".78"/>
+    <ellipse cx="619" cy="612" rx="325" ry="34" fill="#15201b" opacity=".38"/>
+    <path d="M233 518q38-92 133-103h274q67 0 130 77l56 79H203Z" fill="#f2f5ef"/>
+    <path d="m325 436 50-7 12 70H279q16-42 46-63Zm80-6h205q47 8 79 68H405Z" fill="#477665"/>
+    <path d="m405 440 10 59m177-63 23 62" stroke="#dbe8df" stroke-width="8"/>
+    <path d="M224 522h569l-3 49H203Z" fill="#e2e8e1"/>
+    <path d="M220 538h69v15h-69Zm508 1h55v15h-55Z" fill="#e5b24d"/>
+    <circle cx="337" cy="584" r="45" fill="#18221e"/><circle cx="337" cy="584" r="22" fill="#a6b0a9"/>
+    <circle cx="680" cy="584" r="45" fill="#18221e"/><circle cx="680" cy="584" r="22" fill="#a6b0a9"/>
+    <path d="M489 501q82-39 177-12l40-76-49-33q-16-11-31 6l-86 91Z" fill="#dfe8df" stroke="#f8faf6" stroke-width="8"/>
+    <path d="m663 410 42-11" stroke="#f4f6ef" stroke-width="13" stroke-linecap="round"/>
+    <rect x="496" y="468" width="140" height="96" rx="12" fill="#1e3d31" stroke="#8ba797" stroke-width="7"/>
+    <rect x="516" y="483" width="100" height="56" rx="6" fill="#d8e4d9"/>
+    <text x="566" y="523" text-anchor="middle" fill="#194531" font-family="Arial,sans-serif" font-size="40" font-weight="700">12V</text>
+    <rect x="518" y="452" width="26" height="16" rx="4" fill="#c94237"/>
+    <rect x="588" y="452" width="26" height="16" rx="4" fill="#28312d"/>
+    <path d="M532 455C490 390 452 419 475 465M600 455c57-71 101-26 57 23" fill="none" stroke="#df453c" stroke-width="10" stroke-linecap="round"/>
+    <path d="m476 465 11-2m-11 2 5 10m156 3 10-2m-10 2 4 10" stroke="#e6c068" stroke-width="7" stroke-linecap="round"/>
+    <g transform="translate(894 482)">
+      <circle cx="63" cy="25" r="22" fill="#704c3a"/>
+      <path d="M43 52q20-15 41 0l18 82H24Z" fill="#28634b"/>
+      <path d="m49 69-45 34m82-35 42 13" fill="none" stroke="#704c3a" stroke-width="13" stroke-linecap="round"/>
+      <path d="m52 132-23 45m58-45 28 40" fill="none" stroke="#273630" stroke-width="15" stroke-linecap="round"/>
+      <path d="M0 100h119" stroke="#efbd58" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(250 54)">
+      <rect width="250" height="54" rx="27" fill="#173f31" opacity=".92"/>
+      <circle cx="29" cy="27" r="7" fill="#8ad2a6"/>
+      <text x="50" y="35" fill="#fff" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="2">NAIROBI, KENYA</text>
+    </g>
+    <g transform="translate(250 613)">
+      <rect width="250" height="54" rx="13" fill="#fff" opacity=".94"/>
+      <text x="21" y="36" fill="#183f31" font-family="Arial,sans-serif" font-size="22" font-weight="700">BATTERY BOOST</text>
+    </g>
+  </g>
+</svg>

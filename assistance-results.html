@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f4ef" />
+  <title>RoadReady — Recommended assistance</title>
+  <link rel="stylesheet" href="dashboard.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="RoadReady home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="images/roadready-mark.svg" alt="" />
+        </span>
+        <span>road<span class="brand-accent">ready</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link active" href="request-help.html">Request help</a>
+        <a class="nav-link" href="how-it-works.html">How it works</a>
+        <a class="nav-link" href="safety.html">Safety</a>
+      </nav>
+      <a class="topbar-help" href="request-help.html"><span aria-hidden="true">+</span> Edit request</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container results-page">
+      <div id="results-error" class="panel results-error" role="alert" hidden>
+        <h1>We couldn’t load your recommendation</h1>
+        <p id="results-error-message"></p>
+        <a class="button button-primary" href="request-help.html">Return to request form</a>
+      </div>
+
+      <div id="results-content" hidden>
+        <div class="results-heading">
+          <span class="section-kicker">ASSISTANCE MATCH</span>
+          <h1>Recommended roadside service</h1>
+          <p>Based on your <strong id="recommended-issue"></strong> description, we recommend <strong id="recommended-service"></strong>.</p>
+          <span class="demo-badge">SAMPLE OFFERS — NOT LIVE</span>
+        </div>
+
+        <article class="recommendation-card">
+          <div id="recommendation-scene" class="recommendation-scene" role="img" aria-label="Vehicle breakdown assistance scene on a Nairobi street">
+            <img id="recommendation-background" class="scene-background" src="images/nairobi-haile-selassie-avenue.jpg" alt="" aria-hidden="true" />
+            <img id="recommendation-photo" class="scene-illustration" src="" alt="" aria-hidden="true" hidden />
+          </div>
+          <div class="recommendation-copy">
+            <span class="recommendation-badge">LOWEST SAMPLE ESTIMATE</span>
+            <h2 id="recommended-provider"></h2>
+            <p class="provider-meta">Typical arrival estimate: <strong id="recommended-arrival"></strong></p>
+            <p class="recommendation-disclaimer">Illustrative provider and estimate only. No live provider availability is checked and no service is booked.</p>
+          </div>
+          <div class="recommendation-price">
+            <span>Estimated total</span>
+            <strong id="recommended-total"></strong>
+            <small>USD · for the entered distance</small>
+          </div>
+          <div class="recommendation-breakdown" aria-label="Price breakdown">
+            <span>Service fee <strong id="recommended-fee"></strong></span>
+            <span>Distance charge <strong id="recommended-distance-charge"></strong></span>
+            <span>Distance used <strong id="recommended-distance"></strong></span>
+          </div>
+        </article>
+
+        <section class="other-offers" aria-labelledby="other-offers-title">
+          <div class="provider-heading">
+            <div>
+              <span class="section-kicker">COMPARE ESTIMATES</span>
+              <h2 id="other-offers-title">Other sample offers</h2>
+              <p>Formula: service fee + (estimated distance × per-kilometre charge).</p>
+            </div>
+          </div>
+          <div class="provider-grid" id="provider-list"></div>
+        </section>
+
+        <p class="provider-selection-status results-status" id="offer-selection-status" role="status" aria-live="polite">Estimates are for comparison only. To change the issue or distance, edit your request.</p>
+        <div class="results-actions">
+          <a class="button" href="request-help.html" style="border-color: var(--line); background: #fff;">Edit request</a>
+          <a class="button button-primary" href="index.html">Back to overview</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="photo-credit">RoadReady photo credits: <a href="photo-credits.html">view sources and licenses</a>.</footer>
+
+  <script src="provider-offers.js"></script>
+  <script>
+    const resultsContent = document.getElementById('results-content');
+    const resultsError = document.getElementById('results-error');
+    const resultsErrorMessage = document.getElementById('results-error-message');
+    const offerList = document.getElementById('provider-list');
+    const selectionStatus = document.getElementById('offer-selection-status');
+
+    function showResultsError(message) {
+      resultsContent.hidden = true;
+      resultsErrorMessage.textContent = message;
+      resultsError.hidden = false;
+    }
+
+    function formatPrice(amount) {
+      return `$${amount.toFixed(2)}`;
+    }
+
+    function createOfferCard(offer, recommended) {
+      const card = document.createElement('article');
+      card.className = `provider-card${recommended ? ' is-recommended' : ''}`;
+
+      const top = document.createElement('div');
+      top.className = 'provider-card-top';
+      const heading = document.createElement('div');
+      const name = document.createElement('h3');
+      name.textContent = offer.name;
+      const sampleLabel = document.createElement('span');
+      sampleLabel.className = 'sample-label';
+      sampleLabel.textContent = 'Sample';
+      name.append(' ', sampleLabel);
+      const arrival = document.createElement('p');
+      arrival.className = 'provider-meta';
+      arrival.textContent = `Typical arrival: ${offer.arrival}`;
+      heading.append(name, arrival);
+      top.append(heading);
+      if (recommended) {
+        const badge = document.createElement('span');
+        badge.className = 'recommendation-badge';
+        badge.textContent = 'Recommended';
+        top.append(badge);
+      }
+
+      const rates = document.createElement('div');
+      rates.className = 'provider-rates';
+      const serviceFee = document.createElement('span');
+      serviceFee.append('Service fee');
+      const serviceFeeValue = document.createElement('strong');
+      serviceFeeValue.textContent = formatPrice(offer.serviceFee);
+      serviceFee.append(serviceFeeValue);
+      const distanceRate = document.createElement('span');
+      distanceRate.append('Distance rate');
+      const distanceRateValue = document.createElement('strong');
+      distanceRateValue.textContent = `${formatPrice(offer.perKm)} / km`;
+      distanceRate.append(distanceRateValue);
+      rates.append(serviceFee, distanceRate);
+
+      const total = document.createElement('p');
+      total.className = 'provider-total';
+      total.append('Estimated total');
+      const totalValue = document.createElement('strong');
+      totalValue.textContent = formatPrice(offer.total);
+      total.append(totalValue);
+
+      const button = document.createElement('button');
+      button.className = 'button provider-select';
+      button.type = 'button';
+      button.textContent = 'Select sample offer';
+      button.addEventListener('click', () => {
+        offerList.querySelectorAll('.provider-card').forEach((offerCard) => {
+          offerCard.classList.remove('is-selected');
+          offerCard.querySelector('.provider-select').textContent = 'Select sample offer';
+        });
+        card.classList.add('is-selected');
+        button.textContent = 'Sample offer selected';
+        selectionStatus.textContent = `${offer.name} selected at ${formatPrice(offer.total)}. This demo does not contact a provider or book service.`;
+      });
+
+      card.append(top, rates, total, button);
+      return card;
+    }
+
+    let storedRecommendation;
+    try {
+      const rawRecommendation = window.sessionStorage.getItem('roadreadyRecommendation');
+      if (!rawRecommendation) {
+        showResultsError('Start from the request form so we can recommend a service for your issue.');
+      } else {
+        storedRecommendation = JSON.parse(rawRecommendation);
+      }
+    } catch {
+      showResultsError('Your recommendation could not be read from this browser. Return to the request form and try again.');
+    }
+
+    if (!storedRecommendation && resultsError.hidden) {
+      showResultsError('Start from the request form so we can recommend a service for your issue.');
+    }
+
+    if (storedRecommendation && resultsError.hidden) {
+      const validIssues = ['Flat tire', 'Breakdown', 'Battery trouble', 'Fuel issue', 'Stranded on the roadside'];
+      const validServices = Object.keys(RoadReadyPricing.services);
+      const validDistance = Number.isInteger(storedRecommendation.distance)
+        && storedRecommendation.distance >= 1
+        && storedRecommendation.distance <= 500;
+      if (!validIssues.includes(storedRecommendation.issue)
+        || !validServices.includes(storedRecommendation.service)
+        || !validDistance) {
+        showResultsError('The request details were incomplete or invalid. Return to the request form and try again.');
+      } else {
+        try {
+          const offers = RoadReadyPricing.getOffers(storedRecommendation.service, storedRecommendation.distance);
+          const recommended = offers[0];
+          document.getElementById('recommended-issue').textContent = storedRecommendation.issue.toLowerCase();
+          document.getElementById('recommended-service').textContent = RoadReadyPricing.services[storedRecommendation.service].label.toLowerCase();
+          document.getElementById('recommended-provider').textContent = recommended.name;
+          document.getElementById('recommended-arrival').textContent = recommended.arrival;
+          const recommendationScene = document.getElementById('recommendation-scene');
+          const recommendationBackground = document.getElementById('recommendation-background');
+          const recommendationPhoto = document.getElementById('recommendation-photo');
+          const issuePhotos = {
+            'Flat tire': {
+              background: 'images/nairobi-kenyatta-avenue.jpg',
+              illustration: 'images/kenya-flat-tire.svg',
+              alt: 'Flat-tire assistance scene on a Nairobi street'
+            },
+            Breakdown: {
+              background: 'images/nairobi-haile-selassie-avenue.jpg',
+              illustration: 'images/kenya-breakdown-assist.svg',
+              alt: 'Vehicle breakdown assistance scene on a Nairobi street'
+            },
+            'Battery trouble': {
+              background: 'images/nairobi-haile-selassie-avenue.jpg',
+              illustration: 'images/kenya-battery-assist.svg',
+              alt: 'Battery jump-start assistance on a Nairobi street'
+            },
+            'Fuel issue': {
+              background: 'images/kenyan-petrol-station.jpg',
+              alt: 'Attendants assisting motorists at a petrol station in Hurlingham, Nairobi'
+            },
+            'Stranded on the roadside': {
+              background: 'images/nairobi-kenyatta-avenue.jpg',
+              illustration: 'images/kenya-roadside-stranded.svg',
+              alt: 'Stranded vehicle and warning triangle on a Nairobi road'
+            }
+          };
+          const issuePhoto = issuePhotos[storedRecommendation.issue];
+          recommendationScene.setAttribute('aria-label', issuePhoto.alt);
+          recommendationBackground.src = issuePhoto.background;
+          recommendationPhoto.hidden = !issuePhoto.illustration;
+          if (issuePhoto.illustration) {
+            recommendationPhoto.src = issuePhoto.illustration;
+          }
+          document.getElementById('recommended-total').textContent = formatPrice(recommended.total);
+          document.getElementById('recommended-fee').textContent = formatPrice(recommended.serviceFee);
+          document.getElementById('recommended-distance-charge').textContent = formatPrice(recommended.distanceCharge);
+          document.getElementById('recommended-distance').textContent = `${storedRecommendation.distance} km`;
+          offers.forEach((offer, index) => offerList.append(createOfferCard(offer, index === 0)));
+          resultsContent.hidden = false;
+        } catch {
+          showResultsError('We could not calculate an estimate for this request. Return to the form and try again.');
+        }
+      }
+    }
+  </script>
+</body>
+</html>

@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JI_KI_KO — Sign In</title>
-  <link rel="stylesheet" href="style.css?v=5" />
+  <title>RoadReady — Sign in</title>
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <main class="login-page">
     <div class="login-content">
-      <a class="login-brand" href="login.html">JI_KI_KO</a>
+      <a class="login-brand" href="login.html"><img src="images/roadready-mark.svg" alt="" />RoadReady</a>
       <div class="auth-heading" id="auth-heading">
-        <span class="eyebrow">Your personal site</span>
+        <span class="eyebrow">ROADSIDE ASSISTANCE</span>
         <h1 id="page-title">Log in</h1>
-        <p id="page-description">Log in to visit my little corner of the internet.</p>
+        <p id="page-description">Sign in to request help with a vehicle breakdown or roadside emergency.</p>
       </div>
       <div class="auth-grid">
         <form class="auth-card" id="signup-form" hidden>
@@ -37,7 +37,7 @@
           <label for="login-pass">Password</label>
           <input id="login-pass" name="password" type="password" autocomplete="current-password" required />
 
-          <button type="submit">Sign In</button>
+          <button type="submit">Log in</button>
           <p class="auth-status" id="login-status" role="status" aria-live="polite"></p>
           <p class="auth-switch">New here? <a href="#signup" data-show-form="signup">Create an account</a></p>
         </form>
@@ -45,7 +45,7 @@
     </div>
   </main>
   <footer class="login-footer">
-    <div class="container">&copy; 2026 JI_KI_KO. All rights reserved.</div>
+    <div class="container">&copy; 2026 RoadReady roadside assistance.</div>
   </footer>
   <script>
     const signupForm = document.getElementById('signup-form');
@@ -59,8 +59,8 @@
       loginForm.hidden = showSignup;
       pageTitle.textContent = showSignup ? 'Create an account' : 'Log in';
       pageDescription.textContent = showSignup
-        ? 'Create an account to visit my little corner of the internet.'
-        : 'Log in to visit my little corner of the internet.';
+        ? 'Create an account to request help with a vehicle breakdown or roadside emergency.'
+        : 'Sign in to request help with a vehicle breakdown or roadside emergency.';
     }
 
     async function submitAuthForm(event, endpoint, statusId) {

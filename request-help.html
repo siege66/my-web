@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f4ef" />
+  <title>RoadReady — Request help</title>
+  <link rel="stylesheet" href="dashboard.css?v=7" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="RoadReady home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="images/roadready-mark.svg" alt="" />
+        </span>
+        <span>road<span class="brand-accent">ready</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link active" href="request-help.html">Request help</a>
+        <a class="nav-link" href="how-it-works.html">How it works</a>
+        <a class="nav-link" href="safety.html">Safety</a>
+      </nav>
+      <a class="topbar-help" href="request-help.html"><span aria-hidden="true">+</span> Get assistance</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container" style="padding: 2.5rem 0 4rem;">
+      <div class="panel" style="padding: 2rem; max-width: 780px; margin: 0 auto;">
+        <span class="section-kicker">QUICK ASSISTANCE</span>
+        <h1 style="margin-top: 0.5rem; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.06em;">Tell us what you need</h1>
+        <p style="margin: 0.75rem 0 1.5rem; color: var(--muted);">Share the issue and location so the right support can be matched to your situation.</p>
+
+        <form id="request-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="driver-name">Your name</label>
+              <input id="driver-name" name="name" autocomplete="name" placeholder="e.g. Alex Morgan" required maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="driver-phone">Phone number</label>
+              <input id="driver-phone" name="phone" type="tel" autocomplete="tel" placeholder="So a provider can reach you" required maxlength="30" />
+            </div>
+            <div class="field">
+              <label for="vehicle">Vehicle type</label>
+              <select id="vehicle" name="vehicle" required>
+                <option value="" selected disabled>Select your vehicle</option>
+                <option>Car</option>
+                <option>Motorcycle</option>
+                <option>Van or pickup</option>
+                <option>Truck or bus</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="issue">What happened?</label>
+              <select id="issue" name="issue" required>
+                <option value="" selected disabled>Select an issue</option>
+                <option>Flat tire</option>
+                <option>Breakdown</option>
+                <option>Battery trouble</option>
+                <option>Fuel issue</option>
+                <option>Stranded on the roadside</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="location">Nearest road or landmark</label>
+              <input id="location" name="location" placeholder="e.g. Mile marker 42, I-95 north" required maxlength="120" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="details">Describe the issue</label>
+              <textarea id="details" name="details" rows="4" placeholder="Describe what happened and anything that may help the responder" required maxlength="400"></textarea>
+            </div>
+          </div>
+
+          <section class="provider-section" aria-labelledby="provider-title">
+            <div class="provider-heading">
+              <div>
+                <span class="section-kicker">NEXT STEP</span>
+                <h2 id="provider-title">Get a recommended service</h2>
+                <p>After you describe the problem, we’ll match it to a sample service and show the lowest estimated offer.</p>
+              </div>
+              <span class="demo-badge">DEMO ESTIMATES</span>
+            </div>
+
+            <div class="provider-controls">
+              <div class="field">
+                <label for="distance">Estimated provider distance (km)</label>
+                <input id="distance" name="distance" type="number" min="1" max="500" step="1" value="10" inputmode="numeric" required />
+              </div>
+            </div>
+
+            <p class="pricing-formula">Sample estimate = service fee + (distance × per-kilometre rate). Example USD rates only; provider availability and actual prices are not verified.</p>
+            <p class="provider-selection-status" id="request-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <div class="panel-heading" style="margin-top: 1.5rem; justify-content: flex-start; gap: 1rem;">
+            <button class="button button-primary" type="submit">Find recommended assistance</button>
+            <span class="prototype-note" style="margin: 0;"><span aria-hidden="true">ⓘ</span> No provider is contacted</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="provider-offers.js"></script>
+  <script>
+    const form = document.getElementById('request-form');
+    const issueSelect = document.getElementById('issue');
+    const issueDetails = document.getElementById('details');
+    const distanceInput = document.getElementById('distance');
+    const requestStatus = document.getElementById('request-status');
+    const issuePrompts = {
+      'Flat tire': 'Describe which tire is affected and whether it is flat, damaged, or losing air.',
+      Breakdown: 'Describe what happened, any warning lights or sounds, and how the vehicle is behaving.',
+      'Battery trouble': 'Describe what happens when you try to start the vehicle and any battery warning signs.',
+      'Fuel issue': 'Describe the fuel problem and whether the vehicle has stopped or is still running.',
+      'Stranded on the roadside': 'Describe what happened and any immediate hazards around the vehicle.'
+    };
+
+    function updateIssuePrompt() {
+      issueDetails.placeholder = issuePrompts[issueSelect.value]
+        || 'Describe what happened and anything that may help the responder';
+    }
+
+    const selectedIssue = new URLSearchParams(window.location.search).get('issue');
+    if ([...issueSelect.options].some((option) => option.value === selectedIssue)) {
+      issueSelect.value = selectedIssue;
+    }
+    updateIssuePrompt();
+    issueSelect.addEventListener('change', updateIssuePrompt);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const distance = Number(distanceInput.value);
+      if (!Number.isInteger(distance) || distance < 1 || distance > 500) {
+        requestStatus.textContent = 'Enter a distance between 1 and 500 km to see an estimate.';
+        distanceInput.focus();
+        return;
+      }
+      const recommendation = {
+        issue: issueSelect.value,
+        service: RoadReadyPricing.recommendService(issueSelect.value, issueDetails.value),
+        distance
+      };
+
+      try {
+        window.sessionStorage.setItem('roadreadyRecommendation', JSON.stringify(recommendation));
+      } catch {
+        requestStatus.textContent = 'Could not save your demo recommendation in this browser. Check your browser storage settings and try again.';
+        return;
+      }
+
+      window.location.assign('assistance-results.html');
+    });
+  </script>
+</body>
+</html>
