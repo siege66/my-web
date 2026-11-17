@@ -1,4 +1,7 @@
 {
   "audioCues.enabled": false,
-  "terminal.integrated.enableBell": false
+  "accessibility.signals.terminalBell": {
+    "sound": "off"
+  },
+  "terminal.integrated.enableVisualBell": false
 }

@@ -4,11 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RoadReady — Sign in</title>
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <main class="login-page">
+    <div class="login-particles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="login-lamp" aria-hidden="true"></div>
     <div class="login-content">
+      <div class="login-robot" aria-hidden="true"><span class="login-antenna"></span></div>
       <a class="login-brand" href="login.html"><img src="images/roadready-mark.svg" alt="" />RoadReady</a>
       <div class="auth-heading" id="auth-heading">
         <span class="eyebrow">ROADSIDE ASSISTANCE</span>
@@ -22,7 +32,12 @@
           <input id="signup-user" name="username" type="text" autocomplete="username" required />
 
           <label for="signup-pass">Password</label>
-          <input id="signup-pass" name="password" type="password" autocomplete="new-password" required />
+          <div class="password-field">
+            <input id="signup-pass" name="password" type="password" autocomplete="new-password" required />
+            <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">
+              <span aria-hidden="true">👁</span>
+            </button>
+          </div>
 
           <button type="submit">Create Account</button>
           <p class="auth-status" id="signup-status" role="status" aria-live="polite"></p>
@@ -35,7 +50,12 @@
           <input id="login-user" name="username" type="text" autocomplete="username" required />
 
           <label for="login-pass">Password</label>
-          <input id="login-pass" name="password" type="password" autocomplete="current-password" required />
+          <div class="password-field">
+            <input id="login-pass" name="password" type="password" autocomplete="current-password" required />
+            <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">
+              <span aria-hidden="true">👁</span>
+            </button>
+          </div>
 
           <button type="submit">Log in</button>
           <p class="auth-status" id="login-status" role="status" aria-live="polite"></p>
@@ -84,6 +104,13 @@
         if (!response.ok) {
           status.textContent = data.error || 'Unable to complete your request.';
           status.classList.add('is-error');
+          if (endpoint === 'api/login') {
+            const passwordInput = form.querySelector('input[name="password"]');
+            if (passwordInput) {
+              passwordInput.value = '';
+              passwordInput.focus();
+            }
+          }
           return;
         }
 
@@ -109,6 +136,21 @@
       }
     });
 
+    function attachPasswordToggle(input) {
+      const field = input.closest('.password-field');
+      if (!field) return;
+      const toggle = field.querySelector('.password-toggle');
+      if (!toggle) return;
+
+      toggle.addEventListener('click', () => {
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        toggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        toggle.setAttribute('aria-pressed', String(isPassword));
+        input.focus();
+      });
+    }
+
     document.querySelectorAll('[data-show-form]').forEach((link) => {
       link.addEventListener('click', (event) => {
         event.preventDefault();
@@ -116,6 +158,8 @@
         window.history.replaceState(null, '', `#${link.dataset.showForm}`);
       });
     });
+
+    document.querySelectorAll('input[type="password"]').forEach(attachPasswordToggle);
 
     if (window.location.hash === '#signup') showForm('signup');
     signupForm.addEventListener('submit', (event) => {

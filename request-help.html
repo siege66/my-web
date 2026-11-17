@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f7f4ef" />
   <title>RoadReady — Request help</title>
-  <link rel="stylesheet" href="dashboard.css?v=7" />
+  <link rel="stylesheet" href="dashboard.css?v=8" />
 </head>
 <body>
   <header class="topbar">
@@ -65,9 +65,13 @@
                 <option>Stranded on the roadside</option>
               </select>
             </div>
-            <div class="field" style="grid-column: 1 / -1;">
-              <label for="location">Nearest road or landmark</label>
-              <input id="location" name="location" placeholder="e.g. Mile marker 42, I-95 north" required maxlength="120" />
+            <div class="field field-location" style="grid-column: 1 / -1;">
+              <span class="field-label">Your current location</span>
+              <button class="button button-location" id="pin-location" type="button">Pin my current location</button>
+              <p class="field-hint" id="location-status" role="status" aria-live="polite">Your browser will ask permission. The pin is stored in this demo browser; no provider is contacted.</p>
+              <input id="location-latitude" name="latitude" type="hidden" />
+              <input id="location-longitude" name="longitude" type="hidden" />
+              <a class="location-map-link" id="location-map-link" href="#" target="_blank" rel="noopener noreferrer" hidden>View pinned location on map</a>
             </div>
             <div class="field" style="grid-column: 1 / -1;">
               <label for="details">Describe the issue</label>
@@ -112,6 +116,11 @@
     const issueDetails = document.getElementById('details');
     const distanceInput = document.getElementById('distance');
     const requestStatus = document.getElementById('request-status');
+    const pinLocationButton = document.getElementById('pin-location');
+    const locationStatus = document.getElementById('location-status');
+    const latitudeInput = document.getElementById('location-latitude');
+    const longitudeInput = document.getElementById('location-longitude');
+    const locationMapLink = document.getElementById('location-map-link');
     const issuePrompts = {
       'Flat tire': 'Describe which tire is affected and whether it is flat, damaged, or losing air.',
       Breakdown: 'Describe what happened, any warning lights or sounds, and how the vehicle is behaving.',
@@ -132,9 +141,52 @@
     updateIssuePrompt();
     issueSelect.addEventListener('change', updateIssuePrompt);
 
+    function setLocationStatus(message, state) {
+      locationStatus.textContent = message;
+      locationStatus.classList.remove('is-error', 'is-success');
+      if (state) locationStatus.classList.add(state);
+    }
+
+    pinLocationButton.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        setLocationStatus('Location access is not available in this browser. Try a current version of Chrome, Firefox, Safari, or Edge.', 'is-error');
+        return;
+      }
+
+      pinLocationButton.disabled = true;
+      latitudeInput.value = '';
+      longitudeInput.value = '';
+      locationMapLink.hidden = true;
+      setLocationStatus('Finding your current location…');
+      navigator.geolocation.getCurrentPosition((position) => {
+        const { latitude, longitude, accuracy } = position.coords;
+        latitudeInput.value = String(latitude);
+        longitudeInput.value = String(longitude);
+        locationMapLink.href = `https://www.openstreetmap.org/?mlat=${encodeURIComponent(latitude)}&mlon=${encodeURIComponent(longitude)}#map=17/${encodeURIComponent(latitude)}/${encodeURIComponent(longitude)}`;
+        locationMapLink.hidden = false;
+        setLocationStatus(`Location pinned (accurate to about ${Math.round(accuracy)} m).`, 'is-success');
+        pinLocationButton.disabled = false;
+      }, (error) => {
+        const messages = {
+          1: 'Location permission was denied. Allow location access in your browser settings, then try again.',
+          2: 'Your location could not be determined. Check your device location settings and try again.',
+          3: 'Finding your location timed out. Please try again.'
+        };
+        setLocationStatus(messages[error.code] || 'Could not get your location. Please try again.', 'is-error');
+        pinLocationButton.disabled = false;
+      }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+    });
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
+      const latitude = Number(latitudeInput.value);
+      const longitude = Number(longitudeInput.value);
+      if (!latitudeInput.value || !longitudeInput.value || !Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+        setLocationStatus('Pin your current location before continuing.', 'is-error');
+        pinLocationButton.focus();
+        return;
+      }
       const distance = Number(distanceInput.value);
       if (!Number.isInteger(distance) || distance < 1 || distance > 500) {
         requestStatus.textContent = 'Enter a distance between 1 and 500 km to see an estimate.';
@@ -144,7 +196,8 @@
       const recommendation = {
         issue: issueSelect.value,
         service: RoadReadyPricing.recommendService(issueSelect.value, issueDetails.value),
-        distance
+        distance,
+        location: { latitude, longitude }
       };
 
       try {
