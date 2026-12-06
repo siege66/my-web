@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f4ef" />
+  <title>RoadReady — Emergency response</title>
+  <link rel="stylesheet" href="dashboard.css?v=8" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="RoadReady home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="images/roadready-mark.svg" alt="" />
+        </span>
+        <span>road<span class="brand-accent">ready</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link" href="how-it-works.html">How it works</a>
+        <a class="nav-link active" href="emergency-response.html">Emergency response</a>
+      </nav>
+      <a class="topbar-help" href="breakdown.html"><span aria-hidden="true">+</span> Breakdown help</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container emergency-content">
+      <div class="panel emergency-panel">
+        <header class="emergency-heading">
+          <span class="section-kicker">EMERGENCY RESPONSE</span>
+          <h1>When a road incident needs urgent help.</h1>
+          <p>Emergency response is a separate part of roadside support, for situations where people may be in danger—not just vehicles that need repair.</p>
+        </header>
+
+        <aside class="emergency-notice" role="alert">
+          <span class="emergency-notice-icon" aria-hidden="true">!</span>
+          <p><strong>Immediate danger or serious injury?</strong> Contact local emergency services directly now. Do not wait for this website. This student-project prototype cannot dispatch or alert responders.</p>
+        </aside>
+
+        <section class="emergency-section" aria-labelledby="emergency-types-title">
+          <h2 id="emergency-types-title">Emergencies this system is intended to address</h2>
+          <div class="emergency-grid">
+            <article class="emergency-item">
+              <h3>Road crash or collision</h3>
+              <p>Incidents involving possible injuries, blocked lanes, or immediate danger at the scene.</p>
+            </article>
+            <article class="emergency-item">
+              <h3>Medical emergency</h3>
+              <p>A person who needs urgent medical attention while travelling or stopped roadside.</p>
+            </article>
+            <article class="emergency-item">
+              <h3>Fire or smoke</h3>
+              <p>A vehicle or roadside fire where people may need to move away from the hazard.</p>
+            </article>
+            <article class="emergency-item">
+              <h3>Immediate safety threat</h3>
+              <p>A dangerous roadside situation where people need urgent help to reach safety.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="emergency-section" aria-labelledby="emergency-steps-title">
+          <h2 id="emergency-steps-title">What to do while seeking help</h2>
+          <ol class="emergency-steps">
+            <li>Contact local emergency services and follow their instructions.</li>
+            <li>Move away from traffic or other hazards only if you can do so safely.</li>
+            <li>Share the road, direction of travel, and a nearby landmark or location pin.</li>
+            <li>Describe the incident, any visible hazards, and how many people may need help.</li>
+          </ol>
+        </section>
+
+        <section class="emergency-goal" aria-labelledby="emergency-goal-title">
+          <h2 id="emergency-goal-title">How emergency response fits the project</h2>
+          <p>The intended system would capture an incident and its location, route the information to an appropriate response team, and share response updates to help reduce roadside waiting time. <strong>These dispatch and tracking connections are not active in this prototype.</strong></p>
+        </section>
+
+        <div class="emergency-actions">
+          <a class="button button-primary" href="breakdown.html">Vehicle breakdown assistance</a>
+          <a class="button" href="index.html" style="border-color: var(--line); background: #fff;">Back to overview</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="photo-credit">RoadReady photo credits: <a href="photo-credits.html">view sources and licenses</a>.</footer>
+</body>
+</html>

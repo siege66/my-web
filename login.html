@@ -4,26 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RoadReady — Sign in</title>
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=38" />
 </head>
 <body>
   <main class="login-page">
-    <div class="login-particles" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="login-lamp" aria-hidden="true"></div>
+    <section class="login-intro" aria-label="RoadReady roadside assistance">
+      <p class="login-intro-kicker"><span></span> YOUR JOURNEY, BACK ON TRACK</p>
+      <h2>Good trips<br /><span class="login-intro-tagline">and a seamless journey with</span><br /><span class="login-songa-wordmark" aria-label="Songa">Songa</span></h2>
+      <p class="login-songa-tagline">stuck? 👉 songa</p>
+      <p class="login-intro-copy">Wherever the road takes you, find <strong>Songa</strong> and get moving again.</p>
+      <div class="login-intro-note">
+        <span class="login-intro-mark" aria-hidden="true">↗</span>
+        <span>For the unexpected turns<br /><strong>and the miles ahead.</strong></span>
+      </div>
+    </section>
     <div class="login-content">
-      <div class="login-robot" aria-hidden="true"><span class="login-antenna"></span></div>
-      <a class="login-brand" href="login.html"><img src="images/roadready-mark.svg" alt="" />RoadReady</a>
+      <a class="login-brand" href="login.html"><span class="login-songa-wordmark">Songa</span></a>
       <div class="auth-heading" id="auth-heading">
         <span class="eyebrow">ROADSIDE ASSISTANCE</span>
         <h1 id="page-title">Log in</h1>
-        <p id="page-description">Sign in to request help with a vehicle breakdown or roadside emergency.</p>
       </div>
       <div class="auth-grid">
         <form class="auth-card" id="signup-form" hidden>
@@ -71,16 +70,12 @@
     const signupForm = document.getElementById('signup-form');
     const loginForm = document.getElementById('login-form');
     const pageTitle = document.getElementById('page-title');
-    const pageDescription = document.getElementById('page-description');
 
     function showForm(name) {
       const showSignup = name === 'signup';
       signupForm.hidden = !showSignup;
       loginForm.hidden = showSignup;
       pageTitle.textContent = showSignup ? 'Create an account' : 'Log in';
-      pageDescription.textContent = showSignup
-        ? 'Create an account to request help with a vehicle breakdown or roadside emergency.'
-        : 'Sign in to request help with a vehicle breakdown or roadside emergency.';
     }
 
     async function submitAuthForm(event, endpoint, statusId) {
